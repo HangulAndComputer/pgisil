@@ -333,8 +333,20 @@ void setMemo(int h)
     printf("메모 (공백 없이): ");
     scanf("%199s", buf);
     flushLine();
-    (void)h;
-    printf("(아직 미구현입니다 — 요구사항 3)\n");
+    int len = strlen(buf);
+    if (memo[h] != NULL){
+        free(memo[h]);
+        memo[h] = NULL;
+    }
+    memo[h] = (char*)malloc(len+1);
+    if (memo[h] == NULL) {
+        printf("[오류] 메모리를 확보하지 못했습니다.\n");
+        return;
+    }
+    strcpy(memo[h], buf);
+    printf("[%s] 메모를 저장했습니다. (%d바이트)\n",habits[h].name, len+1);
+    
+    
 }
 
 /* ── [수정 금지] 종료 시 전량 반납 (동적 메모리 — 손대지 않습니다) ── */
